@@ -2,7 +2,11 @@
 
 VITWallah is an installable web app (PWA) for a paid course. Students can stream lectures in multiple qualities and download them for offline study. The app protects the content, limits data use, and works on slow or interrupted networks.
 
-**Live demo after setup:** `http://127.0.0.1:8790`
+**Live app:** https://vitwallah.onrender.com
+
+**Local demo after setup:** `http://127.0.0.1:8790`
+
+> The live app runs on Render's free plan. It sleeps after about 15 minutes without visitors, so the first visit can take about a minute to wake up. Demo login: `student@vitwallah.in` / `vit12345`.
 
 ## Demo accounts
 
@@ -12,7 +16,7 @@ VITWallah is an installable web app (PWA) for a paid course. Students can stream
 | Short subscription | `demo@vitwallah.in` | `vit12345` | Active for 10 days |
 | Expired student | `expired@vitwallah.in` | `vit12345` | Expired 2 days ago |
 
-## Run it
+## Run it locally
 
 Requirements: Node.js 18+ (tested on Node 26).
 
@@ -20,6 +24,10 @@ Requirements: Node.js 18+ (tested on Node 26).
 npm run setup     # install server + web dependencies and build the web app
 npm start         # serves the app and API at http://127.0.0.1:8790
 ```
+
+The live app already serves the same build, so you can skip these steps if you only want to try it online: https://vitwallah.onrender.com
+
+### Useful scripts and development
 
 The media files are committed in `server/media`, so you do not need ffmpeg to run the app.
 
@@ -34,12 +42,16 @@ npm run build        # rebuild the web app
 
 ## Deploy online (Render)
 
-This repo includes `render.yaml`, so Render can deploy it as one web service.
+**Deployed at:** https://vitwallah.onrender.com
+
+This repo includes `render.yaml`, so Render deploys it as one web service. To redeploy from scratch or from a fork:
 
 1. Open the blueprint link: https://render.com/deploy?repo=https://github.com/shauryasingh7710-cpu/csiappdevt2
 2. Sign in with GitHub and approve the repo access.
 3. Click **Apply** / **Deploy Blueprint**. Render runs `npm run setup`, then `npm start`, and gives a public `https://<name>.onrender.com` URL.
 4. Open that URL and sign in with the demo account `student@vitwallah.in` / `vit12345`.
+
+Every push to `main` redeploys the live app automatically.
 
 Notes for the free plan:
 - The service sleeps after about 15 minutes without traffic. The first request after that takes around a minute to wake up.
