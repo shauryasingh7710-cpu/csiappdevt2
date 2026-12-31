@@ -67,6 +67,7 @@ function Shell({ ctx, children }: { ctx: AppContextValue; children: ReactNode })
           </div>
         </header>
         <main className="main">{children}</main>
+        <footer className="credit">Developed by Shaurya</footer>
         <nav className="bottom-nav">
           <Link to="/" className={active === "lectures" ? "active" : ""}>
             <span className="nav-icon">▶</span> Lectures

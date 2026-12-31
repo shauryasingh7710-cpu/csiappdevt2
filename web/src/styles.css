@@ -366,6 +366,16 @@ p {
   background: linear-gradient(90deg, #ef4444, #f87171);
 }
 
+.credit {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.3px;
+  opacity: 0.8;
+  margin: 18px 0 4px;
+  padding: 0 12px;
+}
+
 /* ---------- login ---------- */
 
 .login-page {

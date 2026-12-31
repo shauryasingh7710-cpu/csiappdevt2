@@ -68,6 +68,7 @@ export default function Login({ onLogin }: { onLogin: (user: User, config: Serve
             </button>
           ))}
         </div>
+        <p className="credit">Developed by Shaurya</p>
       </div>
     </div>
   );
