@@ -32,6 +32,20 @@ npm run media        # regenerate the demo lectures (needs ffmpeg + openssl)
 npm run build        # rebuild the web app
 ```
 
+## Deploy online (Render)
+
+This repo includes `render.yaml`, so Render can deploy it as one web service.
+
+1. Open the blueprint link: https://render.com/deploy?repo=https://github.com/shauryasingh7710-cpu/csiappdevt2
+2. Sign in with GitHub and approve the repo access.
+3. Click **Apply** / **Deploy Blueprint**. Render runs `npm run setup`, then `npm start`, and gives a public `https://<name>.onrender.com` URL.
+4. Open that URL and sign in with the demo account `student@vitwallah.in` / `vit12345`.
+
+Notes for the free plan:
+- The service sleeps after about 15 minutes without traffic. The first request after that takes around a minute to wake up.
+- Sessions are kept in memory. After a deploy or a restart, users sign in again.
+- HTTPS is on, so `COOKIE_SECURE=1` is set in the blueprint.
+
 Environment settings (all optional):
 
 | Variable | Default | Meaning |
@@ -42,6 +56,8 @@ Environment settings (all optional):
 | `DOWNLOAD_TOKEN_TTL_SEC` | `45` | Download link lifetime |
 | `PLAYBACK_TOKEN_GRACE_SEC` | `180` | Extra seconds added to a stream token beyond the lecture length |
 | `SESSION_SECRET` | dev value | HMAC secret for signed media tokens. Set this in production. |
+| `HOST` | `127.0.0.1` | Network interface to listen on. Use `0.0.0.0` on a server. |
+| `COOKIE_SECURE` | off | Set to `1` to mark the session cookie as HTTPS-only. |
 
 ## Lecture library
 

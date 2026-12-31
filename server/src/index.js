@@ -15,6 +15,7 @@ const WEB_DIST = path.join(ROOT, "web", "dist");
 
 const requestedPort = Number(process.env.VITWALLAH_PORT || process.env.PORT || 8790);
 const PORT = Number.isFinite(requestedPort) && requestedPort > 0 ? requestedPort : 8790;
+const HOST = process.env.HOST || "127.0.0.1";
 const SECRET = process.env.SESSION_SECRET || "vitwallah-dev-secret-change-in-production";
 const OFFLINE_VALIDITY_DAYS = Number(process.env.OFFLINE_VALIDITY_DAYS || 3);
 const OFFLINE_MAX_DAYS = Number(process.env.OFFLINE_MAX_DAYS || 7);
@@ -404,7 +405,7 @@ if (fs.existsSync(path.join(WEB_DIST, "index.html"))) {
   app.get("*", (req, res) => res.status(503).send("Web app is not built yet. Run: npm run build"));
 }
 
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(`VITWallah server running at http://127.0.0.1:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`VITWallah server running at http://${HOST}:${PORT}`);
   console.log(`Demo logins: student@vitwallah.in / vit12345 (active), expired@vitwallah.in / vit12345 (expired)`);
 });
